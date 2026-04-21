@@ -1,0 +1,453 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mahadev Clinic</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<!-- ══ LOGIN ══ -->
+<div id="loginPage" class="login-page">
+  <div class="login-blob b1"></div><div class="login-blob b2"></div>
+  <div class="login-card">
+    <div class="lc-logo">
+      <div class="lc-icon"><i class="fa-solid fa-heart-pulse"></i></div>
+      <div><div class="lc-name">Mahadev Clinic</div><div class="lc-tag">Smart Healthcare Portal</div></div>
+    </div>
+    <h2 class="lc-title">Welcome Back</h2>
+    <p class="lc-sub">Sign in to your account</p>
+    <div class="role-toggle">
+      <button type="button" class="role-btn active" id="rolePatientBtn" onclick="setRole('patient')"><i class="fa-solid fa-user"></i> Patient</button>
+      <button type="button" class="role-btn" id="roleDoctorBtn" onclick="setRole('doctor')"><i class="fa-solid fa-user-doctor"></i> Doctor</button>
+    </div>
+    <form id="loginForm" novalidate>
+      <div class="fg">
+        <label>Phone Number</label>
+        <div class="iw"><div class="iw-pre"><i class="fa-solid fa-phone"></i> +91</div><input type="tel" id="lPhone" placeholder="10-digit mobile number" maxlength="10" inputmode="numeric"/></div>
+        <span class="err" id="lPhoneErr"></span>
+      </div>
+      <div class="fg">
+        <label>Password</label>
+        <div class="iw"><i class="fa-solid fa-lock iw-icon"></i><input type="password" id="lPass" placeholder="Enter your password"/><button type="button" id="eyeBtn" class="eye-btn"><i class="fa-solid fa-eye" id="eyeIco"></i></button></div>
+        <span class="err" id="lPassErr"></span>
+      </div>
+      <button type="submit" class="btn-primary w100 mt10"><i class="fa-solid fa-right-to-bracket"></i> Sign In</button>
+    </form>
+    <div class="lc-demo"><i class="fa-solid fa-circle-info"></i><span>Patient: any 10-digit + 6-char pass &nbsp;|&nbsp; Doctor: 9999999999 / doctor123</span></div>
+  </div>
+</div>
+
+<!-- ══ MAIN APP ══ -->
+<div id="app" class="app hidden">
+  <aside class="sidebar" id="sidebar">
+    <div class="sb-brand">
+      <div class="sb-icon"><i class="fa-solid fa-heart-pulse"></i></div>
+      <div><div class="sb-name">Mahadev</div><div class="sb-sub">Clinic</div></div>
+    </div>
+    <div class="sb-user">
+      <div class="sb-avatar" id="sbAvatarIcon"><i class="fa-solid fa-user"></i></div>
+      <div><div class="sb-uname" id="sbPhone">—</div><div class="sb-urole" id="sbRoleLabel">Patient</div></div>
+    </div>
+    <nav class="sb-nav">
+      <div class="sb-nav-label">NAVIGATION</div>
+      <div id="patientNav">
+        <a href="#" class="ni active" data-page="home"><i class="fa-solid fa-house"></i><span>Home</span></a>
+        <a href="#" class="ni" data-page="appointment"><i class="fa-solid fa-calendar-plus"></i><span>Book Appointment</span></a>
+        <a href="#" class="ni" data-page="features"><i class="fa-solid fa-star"></i><span>Features</span></a>
+        <a href="#" class="ni" data-page="dashboard"><i class="fa-solid fa-chart-line"></i><span>My Dashboard</span></a>
+        <a href="#" class="ni" data-page="adr"><i class="fa-solid fa-pills"></i><span>ADR Records</span></a>
+        <a href="#" class="ni" data-page="profile"><i class="fa-solid fa-id-card"></i><span>My Profile</span></a>
+      </div>
+      <div id="doctorNav" class="hidden">
+        <a href="#" class="ni active" data-page="doc-dashboard"><i class="fa-solid fa-gauge-high"></i><span>Dashboard</span></a>
+        <a href="#" class="ni" data-page="doc-appointments"><i class="fa-solid fa-calendar-days"></i><span>All Appointments</span></a>
+        <a href="#" class="ni" data-page="doc-patients"><i class="fa-solid fa-users"></i><span>Patients</span></a>
+        <a href="#" class="ni" data-page="doc-adr"><i class="fa-solid fa-pills"></i><span>ADR Records</span></a>
+        <a href="#" class="ni" data-page="doc-ratings"><i class="fa-solid fa-star"></i><span>Ratings</span></a>
+      </div>
+    </nav>
+    <div class="sb-bottom">
+      <button class="dark-toggle" id="darkToggle" title="Toggle dark mode"><i class="fa-solid fa-moon" id="darkIcon"></i></button>
+      <a href="#" class="ni logout-ni" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a>
+    </div>
+  </aside>
+
+  <header class="topbar">
+    <button class="ham" id="ham"><i class="fa-solid fa-bars"></i></button>
+    <div class="tb-brand"><i class="fa-solid fa-heart-pulse"></i> Mahadev Clinic</div>
+    <div class="tb-right">
+      <button class="dark-toggle-mob" id="darkToggleMob"><i class="fa-solid fa-moon" id="darkIconMob"></i></button>
+      <div class="tb-phone" id="tbPhone"></div>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- HOME -->
+    <section id="page-home" class="page active">
+      <div class="hero">
+        <div class="hero-left">
+          <div class="hero-pill"><i class="fa-solid fa-shield-halved"></i> Trusted Since 2009</div>
+          <h1>Your Health is<br/><span class="grad">Our Priority</span></h1>
+          <p>Book appointments with Dr. Sandeep, our expert Physiotherapist. Evening slots 6 PM–10 PM. <strong>Closed Sundays.</strong></p>
+          <div class="hero-btns">
+            <button class="btn-primary" onclick="navigate('appointment')"><i class="fa-solid fa-calendar-plus"></i> Book Appointment</button>
+            <button class="btn-ghost" onclick="navigate('dashboard')"><i class="fa-solid fa-chart-line"></i> Dashboard</button>
+          </div>
+        </div>
+        <div class="hero-right">
+          <div class="doc-card">
+            <div class="doc-av-wrap"><div class="doc-av"><i class="fa-solid fa-user-doctor"></i></div><div class="doc-dot"></div></div>
+            <div class="doc-name">Dr. Sandeep</div>
+            <div class="doc-spec">Physiotherapist</div>
+            <div class="doc-live-rating" id="heroLiveRating">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+              <span id="heroRatingVal">4.9</span>
+            </div>
+            <div class="doc-timing"><i class="fa-solid fa-clock"></i> 6:00 PM – 10:00 PM</div>
+            <div class="doc-closed-note"><i class="fa-solid fa-ban"></i> Closed on Sundays</div>
+          </div>
+          <div class="hf hf1"><i class="fa-solid fa-clock"></i> Eve Slots Only</div>
+          <div class="hf hf2"><i class="fa-solid fa-shield-halved"></i> Secure Booking</div>
+        </div>
+      </div>
+      <div class="stats-row">
+        <div class="sbox"><div class="sbox-ico teal"><i class="fa-solid fa-users"></i></div><div><h3 class="cnt" data-t="12400">0</h3><p>Patients Treated</p></div></div>
+        <div class="sbox"><div class="sbox-ico blue"><i class="fa-solid fa-briefcase-medical"></i></div><div><h3 class="cnt" data-t="15">0</h3><p>Years Experience</p></div></div>
+        <div class="sbox"><div class="sbox-ico purple"><i class="fa-solid fa-star"></i></div><div><h3 id="ratingEl">4.9★</h3><p>Average Rating</p></div></div>
+        <div class="sbox"><div class="sbox-ico green"><i class="fa-solid fa-calendar-check"></i></div><div><h3 id="todayEl">0</h3><p>Today's Bookings</p></div></div>
+      </div>
+      <div class="sec-hd"><h2>What We Offer</h2><p>Simple, fast, and reliable healthcare</p></div>
+      <div class="home-cards">
+        <div class="hcard" onclick="navigate('appointment')"><div class="hc-ico teal"><i class="fa-solid fa-calendar-plus"></i></div><h3>Smart Booking</h3><p>Pick your evening slot. No double bookings, ever.</p><span class="hc-link">Book Now <i class="fa-solid fa-arrow-right"></i></span></div>
+        <div class="hcard" onclick="navigate('dashboard')"><div class="hc-ico blue"><i class="fa-solid fa-chart-line"></i></div><h3>My Dashboard</h3><p>View your full appointment history and records.</p><span class="hc-link">View <i class="fa-solid fa-arrow-right"></i></span></div>
+        <div class="hcard" onclick="navigate('adr')"><div class="hc-ico red"><i class="fa-solid fa-pills"></i></div><h3>ADR Records</h3><p>Track adverse drug reactions linked to your profile.</p><span class="hc-link">Manage <i class="fa-solid fa-arrow-right"></i></span></div>
+      </div>
+    </section>
+
+    <!-- BOOK APPOINTMENT -->
+    <section id="page-appointment" class="page">
+      <div class="ph"><div><h2><i class="fa-solid fa-calendar-plus"></i> Book Appointment</h2><p>Schedule your evening visit with Dr. Sandeep</p></div></div>
+      <!-- RATING PREVIEW STRIP -->
+      <div class="rating-preview-strip" id="ratingPreviewStrip">
+        <div class="rps-left">
+          <div class="rps-stars" id="rpsStars"></div>
+          <div class="rps-avg"><span id="rpsAvg">—</span> / 5 &nbsp;·&nbsp; <span id="rpsCount">0</span> reviews</div>
+        </div>
+        <div class="rps-reviews" id="rpsReviews"></div>
+      </div>
+      <div class="doc-strip">
+        <div class="ds-av"><i class="fa-solid fa-user-doctor"></i></div>
+        <div class="ds-info"><strong>Dr. Sandeep</strong><span>Physiotherapist &nbsp;·&nbsp; Mahadev Clinic</span></div>
+        <div class="ds-time"><i class="fa-solid fa-clock"></i> 6:00 PM – 10:00 PM</div>
+        <div class="ds-badge"><i class="fa-solid fa-ban"></i> Closed Sundays</div>
+      </div>
+      <div class="appt-card">
+        <form id="apptForm" novalidate>
+          <div class="form-row">
+            <div class="fg"><label>Patient Name <span class="req">*</span></label><div class="iw"><i class="fa-solid fa-user iw-icon"></i><input type="text" id="fName" placeholder="Full name"/></div><span class="err" id="fNameErr"></span></div>
+            <div class="fg"><label>Age <span class="req">*</span></label><div class="iw"><i class="fa-solid fa-cake-candles iw-icon"></i><input type="number" id="fAge" placeholder="e.g. 28" min="1" max="120"/></div><span class="err" id="fAgeErr"></span></div>
+          </div>
+          <div class="form-row">
+            <div class="fg"><label>Gender <span class="req">*</span></label><div class="iw"><i class="fa-solid fa-venus-mars iw-icon"></i><select id="fGender"><option value="">Select gender</option><option>Male</option><option>Female</option><option>Other</option></select></div><span class="err" id="fGenderErr"></span></div>
+            <div class="fg">
+              <label>Appointment Date <span class="req">*</span></label>
+              <div class="iw"><i class="fa-solid fa-calendar iw-icon"></i><input type="date" id="fDate"/></div>
+              <span class="err" id="fDateErr"></span>
+              <div class="sunday-warn hidden" id="sundayWarn"><i class="fa-solid fa-ban"></i> Clinic is closed on Sunday. Please select another day.</div>
+            </div>
+          </div>
+          <div class="fg full">
+            <label>Select Time Slot <span class="req">*</span> <span class="slot-sub">(Evening: 6:00 PM – 10:00 PM)</span></label>
+            <div class="slot-info" id="slotInfo"><i class="fa-solid fa-circle-info"></i> Select a date above to load available slots</div>
+            <div class="slot-grid" id="slotGrid"></div>
+            <input type="hidden" id="fSlot"/>
+            <span class="err" id="fSlotErr"></span>
+          </div>
+          <div class="fg full"><label>Reason / Notes</label><div class="iw ta-wrap"><i class="fa-solid fa-notes-medical iw-icon" style="padding-top:13px"></i><textarea id="fNotes" rows="3" placeholder="Describe your symptoms..."></textarea></div></div>
+
+          <!-- NOTIFICATION PREFERENCES -->
+          <div class="notify-prefs-box">
+            <div class="notify-prefs-title"><i class="fa-solid fa-bell"></i> Reminder Notifications <span class="notify-sub">30 minutes before your appointment</span></div>
+            <div class="notify-toggles">
+              <label class="notify-toggle-item">
+                <input type="checkbox" id="notifySms" checked/>
+                <span class="ntoggle-track"><span class="ntoggle-thumb"></span></span>
+                <span class="ntoggle-label"><i class="fa-solid fa-message"></i> SMS</span>
+              </label>
+              <label class="notify-toggle-item">
+                <input type="checkbox" id="notifyWa" checked/>
+                <span class="ntoggle-track"><span class="ntoggle-thumb"></span></span>
+                <span class="ntoggle-label"><i class="fa-brands fa-whatsapp"></i> WhatsApp</span>
+              </label>
+            </div>
+            <div class="notify-info-row" id="notifyInfoRow">
+              <i class="fa-solid fa-circle-check" style="color:var(--green)"></i>
+              <span>SMS &amp; WhatsApp reminder will be sent 30 minutes before your appointment</span>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary w100 submit-btn"><i class="fa-solid fa-circle-check"></i> Confirm Appointment</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="page-features" class="page">
+      <div class="ph"><div><h2><i class="fa-solid fa-star"></i> Our Features</h2><p>Everything built for your comfort and care</p></div></div>
+      <div class="feat-grid">
+        <div class="fc ac"><div class="fc-ico teal"><i class="fa-solid fa-calendar-check"></i></div><h3>Smart Slot Booking</h3><p>Real-time slot availability with zero double bookings.</p></div>
+        <div class="fc ac"><div class="fc-ico blue"><i class="fa-solid fa-user-doctor"></i></div><h3>Expert Physiotherapist</h3><p>Dedicated care from Dr. Sandeep with 15+ years of experience.</p></div>
+        <div class="fc ac"><div class="fc-ico green"><i class="fa-solid fa-file-medical"></i></div><h3>Digital Records</h3><p>All appointment history stored securely and accessible anytime.</p></div>
+        <div class="fc ac"><div class="fc-ico orange"><i class="fa-solid fa-bell"></i></div><h3>SMS Reminders</h3><p>Auto-reminder 30 minutes before your appointment time.</p></div>
+        <div class="fc ac"><div class="fc-ico purple"><i class="fa-solid fa-shield-halved"></i></div><h3>Secure & Private</h3><p>Your health data is encrypted and never shared.</p></div>
+        <div class="fc ac"><div class="fc-ico red"><i class="fa-solid fa-star"></i></div><h3>Rating System</h3><p>Rate your experience and help others choose confidently.</p></div>
+      </div>
+    </section>
+
+    <!-- PATIENT DASHBOARD -->
+    <section id="page-dashboard" class="page">
+      <div class="ph dash-ph">
+        <div><h2><i class="fa-solid fa-chart-line"></i> My Dashboard</h2><p id="dashWelcome">Your medical history and drug reactions are listed below</p></div>
+        <div class="dash-actions">
+          <button class="btn-outline-sm" onclick="navigate('adr')"><i class="fa-solid fa-pills"></i> ADR Records</button>
+          <button class="btn-primary" onclick="navigate('appointment')"><i class="fa-solid fa-plus"></i> New Appointment</button>
+        </div>
+      </div>
+      <div class="dash-stats">
+        <div class="dsc blue"><div class="dsc-ico"><i class="fa-solid fa-calendar-days"></i></div><div><h3 id="dTotal">0</h3><p>Total Appointments</p></div></div>
+        <div class="dsc orange"><div class="dsc-ico"><i class="fa-solid fa-hourglass-half"></i></div><div><h3 id="dUpcoming">0</h3><p>Upcoming</p></div></div>
+        <div class="dsc green"><div class="dsc-ico"><i class="fa-solid fa-circle-check"></i></div><div><h3 id="dCompleted">0</h3><p>Completed</p></div></div>
+        <div class="dsc red-c"><div class="dsc-ico"><i class="fa-solid fa-triangle-exclamation"></i></div><div><h3 id="dAdr">0</h3><p>ADR Reports</p></div></div>
+      </div>
+      <div class="section-block">
+        <div class="sb-header upcoming-hdr"><div class="sb-title"><span class="dot-green"></span><h3>Upcoming Appointments</h3></div><span class="rec-pill" id="upcomingPill">0</span></div>
+        <div class="tbl-wrap"><table><thead><tr><th>#</th><th>Name</th><th>Age</th><th>Gender</th><th>Date</th><th>Time</th><th>Notes</th><th>Status</th><th>Action</th></tr></thead><tbody id="upcomingBody"></tbody></table></div>
+      </div>
+      <div class="section-block mt20">
+        <div class="sb-header past-hdr"><div class="sb-title"><span class="dot-grey"></span><h3>Past Appointments</h3></div><span class="rec-pill grey-pill" id="pastPill">0</span></div>
+        <div class="tbl-wrap"><table><thead><tr><th>#</th><th>Name</th><th>Age</th><th>Gender</th><th>Date</th><th>Time</th><th>Notes</th><th>Status</th><th>Rating</th><th>Action</th></tr></thead><tbody id="pastBody"></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- PATIENT ADR -->
+    <section id="page-adr" class="page">
+      <div class="ph dash-ph">
+        <div><h2><i class="fa-solid fa-pills"></i> ADR Records</h2><p>Adverse Drug Reaction tracking linked to your phone number</p></div>
+        <button class="btn-primary" onclick="openAdrModal()"><i class="fa-solid fa-plus"></i> Add ADR Report</button>
+      </div>
+      <div class="adr-stat-row">
+        <div class="adr-stat mild-s"><i class="fa-solid fa-circle-check"></i><div><h3 id="adrMildCount">0</h3><p>Mild</p></div></div>
+        <div class="adr-stat mod-s"><i class="fa-solid fa-triangle-exclamation"></i><div><h3 id="adrModCount">0</h3><p>Moderate</p></div></div>
+        <div class="adr-stat sev-s"><i class="fa-solid fa-circle-xmark"></i><div><h3 id="adrSevCount">0</h3><p>Severe</p></div></div>
+      </div>
+      <div class="severe-alert hidden" id="severeAlert"><i class="fa-solid fa-triangle-exclamation"></i><div><strong>Severe Reaction Alert</strong><span id="severeAlertText"></span></div></div>
+      <div class="adr-grid" id="adrGrid">
+        <div class="adr-empty" id="adrEmpty"><i class="fa-solid fa-pills"></i><p>No ADR records found.</p><button class="btn-primary mt10" onclick="openAdrModal()"><i class="fa-solid fa-plus"></i> Add First Report</button></div>
+      </div>
+    </section>
+
+    <!-- PROFILE -->
+    <section id="page-profile" class="page">
+      <div class="ph"><div><h2><i class="fa-solid fa-id-card"></i> My Profile</h2><p>Your account and clinic information</p></div></div>
+      <div class="profile-grid">
+        <div class="profile-card">
+          <div class="profile-avatar"><i class="fa-solid fa-user"></i></div>
+          <div class="profile-phone" id="profilePhone">—</div>
+          <div class="profile-role">Patient</div>
+          <div class="profile-stats-row">
+            <div><span id="profileAppts">0</span><small>Appointments</small></div>
+            <div><span id="profileAdrs">0</span><small>ADR Reports</small></div>
+            <div><span id="profileRatings">0</span><small>Ratings Given</small></div>
+          </div>
+        </div>
+        <div class="profile-info-card">
+          <h3><i class="fa-solid fa-circle-info"></i> Clinic Information</h3>
+          <div class="info-row"><i class="fa-solid fa-user-doctor"></i><div><strong>Doctor</strong><span>Dr. Sandeep (Physiotherapist)</span></div></div>
+          <div class="info-row"><i class="fa-solid fa-clock"></i><div><strong>Clinic Hours</strong><span>6:00 PM – 10:00 PM (Mon–Sat)</span></div></div>
+          <div class="info-row"><i class="fa-solid fa-ban"></i><div><strong>Closed On</strong><span>Every Sunday</span></div></div>
+          <div class="info-row"><i class="fa-solid fa-phone"></i><div><strong>Contact</strong><span>+91 9999999999</span></div></div>
+          <div class="info-row"><i class="fa-solid fa-location-dot"></i><div><strong>Address</strong><span>Mahadev Clinic, Main Road, City</span></div></div>
+        </div>
+        <div class="profile-info-card">
+          <h3><i class="fa-solid fa-bell"></i> SMS Reminder Status</h3>
+          <div class="reminder-status" id="reminderStatus">
+            <i class="fa-solid fa-circle-check" style="color:var(--green)"></i>
+            <span>SMS reminders are active. You will be notified 30 minutes before each appointment.</span>
+          </div>
+          <h3 style="margin-top:20px"><i class="fa-solid fa-star"></i> My Ratings</h3>
+          <div id="profileRatingsList"><p class="hist-empty">No ratings given yet.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOCTOR DASHBOARD -->
+    <section id="page-doc-dashboard" class="page">
+      <div class="ph dash-ph">
+        <div><h2><i class="fa-solid fa-gauge-high"></i> Doctor Dashboard</h2><p>Complete overview of all clinic activity</p></div>
+        <div class="doc-role-badge"><i class="fa-solid fa-user-doctor"></i> Dr. Sandeep</div>
+      </div>
+      <div class="dash-stats" style="grid-template-columns:repeat(3,1fr)">
+        <div class="dsc blue"><div class="dsc-ico"><i class="fa-solid fa-calendar-days"></i></div><div><h3 id="docTotalAppt">0</h3><p>Total Appointments</p></div></div>
+        <div class="dsc orange"><div class="dsc-ico"><i class="fa-solid fa-hourglass-half"></i></div><div><h3 id="docPending">0</h3><p>Pending</p></div></div>
+        <div class="dsc green"><div class="dsc-ico"><i class="fa-solid fa-circle-check"></i></div><div><h3 id="docCompleted">0</h3><p>Completed</p></div></div>
+        <div class="dsc purple-c"><div class="dsc-ico"><i class="fa-solid fa-users"></i></div><div><h3 id="docPatients">0</h3><p>Total Patients</p></div></div>
+        <div class="dsc red-c"><div class="dsc-ico"><i class="fa-solid fa-pills"></i></div><div><h3 id="docAdrTotal">0</h3><p>ADR Reports</p></div></div>
+        <div class="dsc teal-c"><div class="dsc-ico"><i class="fa-solid fa-star"></i></div><div><h3 id="docAvgRating">—</h3><p>Avg Rating</p></div></div>
+      </div>
+      <div class="section-block">
+        <div class="sb-header upcoming-hdr"><div class="sb-title"><span class="dot-green"></span><h3>Today's Schedule</h3></div><span class="rec-pill" id="docTodayPill">0</span></div>
+        <div class="tbl-wrap"><table><thead><tr><th>#</th><th>Patient</th><th>Phone</th><th>Age</th><th>Gender</th><th>Time</th><th>Notes</th><th>Status</th><th>Action</th></tr></thead><tbody id="docTodayBody"></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- DOCTOR ALL APPOINTMENTS -->
+    <section id="page-doc-appointments" class="page">
+      <div class="ph dash-ph">
+        <div><h2><i class="fa-solid fa-calendar-days"></i> All Appointments</h2><p>Complete appointment records across all patients</p></div>
+        <button class="btn-outline-sm" onclick="exportAppointments()"><i class="fa-solid fa-download"></i> Export CSV</button>
+      </div>
+      <div class="filter-bar">
+        <div class="filter-group"><i class="fa-solid fa-magnifying-glass"></i><input type="text" id="apptSearch" placeholder="Search by name or phone..." oninput="filterDocAppts()"/></div>
+        <div class="filter-group"><i class="fa-solid fa-filter"></i><select id="apptStatusFilter" onchange="filterDocAppts()"><option value="">All Status</option><option value="Pending">Pending</option><option value="Completed">Completed</option><option value="Cancelled">Cancelled</option></select></div>
+        <div class="filter-group"><i class="fa-solid fa-calendar"></i><input type="date" id="apptDateFilter" onchange="filterDocAppts()"/></div>
+        <button class="btn-outline-sm" onclick="clearApptFilters()"><i class="fa-solid fa-xmark"></i> Clear</button>
+      </div>
+      <div class="section-block">
+        <div class="sb-header"><div class="sb-title"><h3><i class="fa-solid fa-list"></i> Appointment Records</h3></div><span class="rec-pill" id="docApptPill">0 records</span></div>
+        <div class="tbl-wrap"><table><thead><tr><th>#</th><th>Patient Name</th><th>Phone</th><th>Age</th><th>Gender</th><th>Date</th><th>Time</th><th>Notes</th><th>Status</th><th>Action</th></tr></thead><tbody id="docApptBody"></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- DOCTOR PATIENTS -->
+    <section id="page-doc-patients" class="page">
+      <div class="ph dash-ph"><div><h2><i class="fa-solid fa-users"></i> Patient Records</h2><p>Full history of all registered patients</p></div></div>
+      <div class="filter-bar">
+        <div class="filter-group"><i class="fa-solid fa-magnifying-glass"></i><input type="text" id="patSearch" placeholder="Search by name or phone..." oninput="filterPatients()"/></div>
+        <button class="btn-outline-sm" onclick="document.getElementById('patSearch').value='';filterPatients()"><i class="fa-solid fa-xmark"></i> Clear</button>
+      </div>
+      <div id="patientCards" class="patient-cards-grid"></div>
+    </section>
+
+    <!-- DOCTOR ADR -->
+    <section id="page-doc-adr" class="page">
+      <div class="ph dash-ph"><div><h2><i class="fa-solid fa-pills"></i> All ADR Records</h2><p>Adverse Drug Reactions across all patients</p></div></div>
+      <div class="adr-stat-row">
+        <div class="adr-stat mild-s"><i class="fa-solid fa-circle-check"></i><div><h3 id="docAdrMild">0</h3><p>Mild</p></div></div>
+        <div class="adr-stat mod-s"><i class="fa-solid fa-triangle-exclamation"></i><div><h3 id="docAdrMod">0</h3><p>Moderate</p></div></div>
+        <div class="adr-stat sev-s"><i class="fa-solid fa-circle-xmark"></i><div><h3 id="docAdrSev">0</h3><p>Severe</p></div></div>
+      </div>
+      <div class="filter-bar">
+        <div class="filter-group"><i class="fa-solid fa-magnifying-glass"></i><input type="text" id="adrSearchDoc" placeholder="Search by phone or medicine..." oninput="filterDocAdr()"/></div>
+        <div class="filter-group"><i class="fa-solid fa-filter"></i><select id="adrSevFilter" onchange="filterDocAdr()"><option value="">All Severity</option><option value="Mild">Mild</option><option value="Moderate">Moderate</option><option value="Severe">Severe</option></select></div>
+        <button class="btn-outline-sm" onclick="clearAdrFilters()"><i class="fa-solid fa-xmark"></i> Clear</button>
+      </div>
+      <div class="severe-alert hidden" id="docSevereAlert"><i class="fa-solid fa-triangle-exclamation"></i><div><strong>Severe Reactions Detected</strong><span id="docSevereAlertText"></span></div></div>
+      <div class="adr-grid" id="docAdrGrid"><div class="adr-empty" id="docAdrEmpty"><i class="fa-solid fa-pills"></i><p>No ADR records found.</p></div></div>
+    </section>
+
+    <!-- DOCTOR RATINGS -->
+    <section id="page-doc-ratings" class="page">
+      <div class="ph dash-ph"><div><h2><i class="fa-solid fa-star"></i> Patient Ratings</h2><p>All feedback and ratings from patients</p></div></div>
+      <div class="ratings-summary-card" id="ratingsSummaryCard">
+        <div class="rs-avg" id="rsAvg">—</div>
+        <div class="rs-stars" id="rsStars"></div>
+        <div class="rs-count" id="rsCount">0 reviews</div>
+        <div class="rs-bars" id="rsBars"></div>
+      </div>
+      <div class="filter-bar">
+        <div class="filter-group"><i class="fa-solid fa-filter"></i><select id="ratingSortFilter" onchange="filterDocRatings()"><option value="newest">Newest First</option><option value="highest">Highest Rating</option><option value="lowest">Lowest Rating</option></select></div>
+        <div class="filter-group"><i class="fa-solid fa-star"></i><select id="ratingStarFilter" onchange="filterDocRatings()"><option value="">All Stars</option><option value="5">5 Stars</option><option value="4">4 Stars</option><option value="3">3 Stars</option><option value="2">2 Stars</option><option value="1">1 Star</option></select></div>
+        <button class="btn-outline-sm" onclick="clearRatingFilters()"><i class="fa-solid fa-xmark"></i> Clear</button>
+      </div>
+      <div class="ratings-grid" id="docRatingsGrid"><div class="adr-empty"><i class="fa-solid fa-star"></i><p>No ratings yet.</p></div></div>
+    </section>
+
+  </main>
+</div>
+
+<!-- RATING MODAL -->
+<div class="modal-backdrop hidden" id="ratingModalBackdrop">
+  <div class="modal modal-sm">
+    <div class="modal-hdr"><div class="modal-title"><i class="fa-solid fa-star"></i> Rate Your Experience</div><button class="modal-close" id="ratingModalClose"><i class="fa-solid fa-xmark"></i></button></div>
+    <div style="padding:24px">
+      <p style="font-size:.9rem;color:var(--muted);margin-bottom:18px">How was your appointment with Dr. Sandeep?</p>
+      <div class="star-picker" id="starPicker">
+        <i class="fa-regular fa-star sp-star" data-v="1"></i>
+        <i class="fa-regular fa-star sp-star" data-v="2"></i>
+        <i class="fa-regular fa-star sp-star" data-v="3"></i>
+        <i class="fa-regular fa-star sp-star" data-v="4"></i>
+        <i class="fa-regular fa-star sp-star" data-v="5"></i>
+      </div>
+      <div class="star-label" id="starLabel">Tap a star to rate</div>
+      <div class="fg" style="margin-top:16px">
+        <label>Feedback <span class="opt">(optional)</span></label>
+        <div class="iw ta-wrap"><i class="fa-solid fa-comment iw-icon" style="padding-top:13px"></i><textarea id="ratingFeedback" rows="3" placeholder="Share your experience..."></textarea></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-cancel" onclick="closeRatingModal()">Skip</button>
+        <button type="button" class="btn-primary" id="submitRatingBtn" onclick="submitRating()"><i class="fa-solid fa-paper-plane"></i> Submit Rating</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ADR MODAL -->
+<div class="modal-backdrop hidden" id="adrModalBackdrop">
+  <div class="modal">
+    <div class="modal-hdr"><div class="modal-title"><i class="fa-solid fa-pills"></i> Add ADR Report</div><button class="modal-close" id="adrModalClose"><i class="fa-solid fa-xmark"></i></button></div>
+    <form id="adrForm" novalidate>
+      <div class="form-row">
+        <div class="fg"><label>Medicine Name <span class="req">*</span></label><div class="iw"><i class="fa-solid fa-capsules iw-icon"></i><input type="text" id="adrMed" placeholder="e.g. Ibuprofen"/></div><span class="err" id="adrMedErr"></span></div>
+        <div class="fg"><label>Reaction Type <span class="req">*</span></label><div class="iw"><i class="fa-solid fa-triangle-exclamation iw-icon"></i><select id="adrType"><option value="">Select severity</option><option value="Mild">Mild</option><option value="Moderate">Moderate</option><option value="Severe">Severe</option></select></div><span class="err" id="adrTypeErr"></span></div>
+      </div>
+      <div class="form-row">
+        <div class="fg"><label>Date of Reaction <span class="req">*</span></label><div class="iw"><i class="fa-solid fa-calendar iw-icon"></i><input type="date" id="adrDate"/></div><span class="err" id="adrDateErr"></span></div>
+        <div class="fg"><label>Linked Appointment <span class="opt">(optional)</span></label><div class="iw"><i class="fa-solid fa-link iw-icon"></i><select id="adrAppt"><option value="">— Not linked —</option></select></div></div>
+      </div>
+      <div class="fg full"><label>Symptoms <span class="req">*</span></label><div class="iw ta-wrap"><i class="fa-solid fa-notes-medical iw-icon" style="padding-top:13px"></i><textarea id="adrSymptoms" rows="3" placeholder="Describe the symptoms..."></textarea></div><span class="err" id="adrSympErr"></span></div>
+      <div class="fg full"><label>Additional Notes <span class="opt">(optional)</span></label><div class="iw ta-wrap"><i class="fa-solid fa-pen iw-icon" style="padding-top:13px"></i><textarea id="adrNotes" rows="2" placeholder="Any additional information..."></textarea></div></div>
+      <div class="modal-footer"><button type="button" class="btn-cancel" id="adrCancelBtn">Cancel</button><button type="submit" class="btn-primary"><i class="fa-solid fa-circle-check"></i> Save ADR Report</button></div>
+    </form>
+  </div>
+</div>
+
+<!-- PATIENT HISTORY MODAL -->
+<div class="modal-backdrop hidden" id="histModalBackdrop">
+  <div class="modal modal-wide">
+    <div class="modal-hdr"><div class="modal-title"><i class="fa-solid fa-clock-rotate-left"></i> Patient History</div><button class="modal-close" id="histModalClose"><i class="fa-solid fa-xmark"></i></button></div>
+    <div id="histModalBody" style="padding:24px"></div>
+  </div>
+</div>
+
+<!-- RESCHEDULE MODAL -->
+<div class="modal-backdrop hidden" id="reschedModalBackdrop">
+  <div class="modal modal-sm">
+    <div class="modal-hdr"><div class="modal-title"><i class="fa-solid fa-calendar-pen"></i> Reschedule Appointment</div><button class="modal-close" id="reschedClose"><i class="fa-solid fa-xmark"></i></button></div>
+    <div style="padding:24px">
+      <input type="hidden" id="reschedApptId"/>
+      <div class="fg"><label>New Date <span class="req">*</span></label><div class="iw"><i class="fa-solid fa-calendar iw-icon"></i><input type="date" id="reschedDate"/></div><div class="sunday-warn hidden" id="reschedSundayWarn"><i class="fa-solid fa-ban"></i> Clinic is closed on Sunday.</div></div>
+      <div class="fg"><label>New Time Slot <span class="req">*</span></label><div class="slot-grid" id="reschedSlotGrid" style="margin-top:8px"></div><span class="err" id="reschedSlotErr"></span></div>
+      <div class="modal-footer"><button type="button" class="btn-cancel" onclick="closeReschedModal()">Cancel</button><button type="button" class="btn-primary" onclick="confirmReschedule()"><i class="fa-solid fa-circle-check"></i> Confirm</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- SMS NOTIFICATION POPUP -->
+<div class="sms-popup hidden" id="smsPopup">
+  <div class="sms-popup-icon"><i class="fa-solid fa-message"></i></div>
+  <div class="sms-popup-body">
+    <div class="sms-popup-title">SMS Reminder Sent</div>
+    <div class="sms-popup-msg" id="smsPopupMsg"></div>
+  </div>
+  <button class="sms-popup-close" onclick="document.getElementById('smsPopup').classList.add('hidden')"><i class="fa-solid fa-xmark"></i></button>
+</div>
+
+<div class="mob-overlay" id="mobOverlay"></div>
+<div id="toast" class="toast"></div>
+<div class="loader-wrap" id="loaderWrap"><div class="loader-spin"></div></div>
+<script src="app.js"></script>
+</body>
+</html>
